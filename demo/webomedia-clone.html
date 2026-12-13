@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HoshiyarTech — Webomedia-style Clone Demo</title>
+<meta name="description" content="Webomedia-style corporate clone demo for HoshiyarTech — original content and branding." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink2:#111c33;
+    --body:#334155;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --bg:#f8fafc;
+    --white:#ffffff;
+    --red:#e11d48;
+    --red-dark:#be123c;
+    --green:#16a34a;
+    --green-dark:#15803d;
+    --blue:#1d4ed8;
+    --radius:16px;
+    --shadow:0 18px 50px rgba(15,23,42,.10);
+    --shadow-lg:0 30px 80px rgba(2,6,23,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;background:var(--bg);color:var(--body);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button,input,select{font:inherit}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  .hi{font-family:'Noto Sans Devanagari','Inter',sans-serif}
+  .muted{color:var(--muted)}
+
+  /* top strip */
+  .top-strip{background:var(--ink);color:#cbd5e1;font-size:11.5px}
+  .top-strip .container{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 24px;flex-wrap:wrap}
+  .top-strip b{color:white}
+  .top-strip a:hover{color:#fda4af}
+  .top-links{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* header */
+  .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 24px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+  .brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+  .brand-name{font-size:18px;font-weight:900;color:var(--ink);letter-spacing:-.4px;line-height:1.05}
+  .brand-name span{color:var(--red)}
+  .brand small{display:block;font-size:9.5px;color:var(--muted);font-weight:600;letter-spacing:.2px;margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:2px}
+  .nav-links a{font-size:13px;font-weight:700;color:#475569;padding:9px 11px;border-radius:8px;transition:.18s}
+  .nav-links a:hover{background:#f1f5f9;color:var(--ink)}
+  .nav-links a.active{color:var(--ink);background:#f1f5f9}
+  .nav-actions{display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:8px;padding:10px 15px;font-size:12.5px;font-weight:800;cursor:pointer;transition:.2s;white-space:nowrap}
+  .btn-red{background:var(--red);color:white;box-shadow:0 8px 20px rgba(225,29,72,.22)}
+  .btn-red:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 12px 26px rgba(225,29,72,.3)}
+  .btn-green{background:var(--green);color:white;box-shadow:0 8px 20px rgba(22,163,74,.2)}
+  .btn-green:hover{background:var(--green-dark);transform:translateY(-1px)}
+  .btn-outline{background:white;border-color:#cbd5e1;color:var(--ink)}
+  .btn-outline:hover{border-color:var(--ink);background:#f8fafc}
+  .menu-btn{display:none;background:white;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:17px;cursor:pointer;color:var(--ink)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(112deg,#080d18 0%,#0f1a30 46%,#0a1222 100%);color:white;padding:64px 0 58px}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+    background-image:linear-gradient(rgba(148,163,184,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.09) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:linear-gradient(90deg,black,transparent 78%);
+  }
+  .hero::after{
+    content:"";position:absolute;width:520px;height:520px;right:-140px;top:-180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(225,29,72,.32),transparent 65%);filter:blur(30px);pointer-events:none;
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#fda4af}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block}
+  .hero h1{font-size:clamp(2.35rem,4.6vw,4rem);line-height:1.04;letter-spacing:-2px;margin:16px 0 16px;font-weight:900}
+  .hero h1 .red{color:#fb7185}
+  .hero h1 .hi{letter-spacing:-1px}
+  .hero p.lead{font-size:clamp(14px,1.35vw,16px);line-height:1.75;color:#cbd5e1;max-width:590px}
+  .hero-checks{display:flex;flex-wrap:wrap;gap:9px 20px;margin:20px 0 24px}
+  .hero-checks span{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#e2e8f0}
+  .hero-checks svg{color:#4ade80;flex-shrink:0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+  .hero-actions .btn{padding:12px 17px;font-size:13px}
+  .hero-actions .btn-outline{background:transparent;border-color:rgba(255,255,255,.28);color:white}
+  .hero-actions .btn-outline:hover{background:rgba(255,255,255,.08);border-color:white}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:18px 34px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-stat b{display:block;font-size:20px;font-weight:900;letter-spacing:-.4px}
+  .hero-stat span{display:block;font-size:10.5px;color:#94a3b8;font-weight:600;margin-top:2px}
+  .hero-note{font-size:10.5px;color:#94a3b8;margin-top:12px}
+
+  /* hero form */
+  .quote-card{background:white;border-radius:14px;padding:22px;box-shadow:var(--shadow-lg);color:var(--ink);position:relative;z-index:2}
+  .quote-card .q-eyebrow{font-size:9.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:7px}
+  .quote-card h2{font-size:23px;line-height:1.15;letter-spacing:-.7px;margin-bottom:5px}
+  .quote-card .q-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:15px}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:10.5px;font-weight:800;color:#475569;margin-bottom:5px}
+  .field label em{color:var(--red);font-style:normal}
+  .field input,.field select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px 11px;font-size:12px;color:var(--ink);background:white;outline:none;transition:.2s}
+  .field input:focus,.field select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,72,.1)}
+  .field input::placeholder{color:#94a3b8}
+  .phone-row{display:flex;gap:7px}
+  .phone-row .cc{width:74px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #cbd5e1;border-radius:8px;font-size:11.5px;font-weight:700;color:#334155;background:#f8fafc}
+  .quote-card .btn{width:100%;padding:11px;font-size:12.5px}
+  .quote-card .fine{font-size:9.5px;line-height:1.55;color:#94a3b8;margin-top:9px;text-align:center}
+  .quote-card .lock{display:flex;align-items:center;justify-content:center;gap:5px;font-size:9.5px;color:#64748b;margin-top:7px;font-weight:600}
+
+  /* sections */
+  section{padding:68px 0}
+  .section-soft{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-head{max-width:720px;margin-bottom:28px}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .section-head .eyebrow{color:var(--red);margin-bottom:9px}
+  .section-head h2{font-size:clamp(1.55rem,2.8vw,2.3rem);line-height:1.12;letter-spacing:-1px;color:var(--ink);font-weight:900}
+  .section-head p{font-size:13.5px;line-height:1.7;color:var(--muted);margin-top:10px}
+  .section-head.center p{margin-left:auto;margin-right:auto}
+
+  /* services */
+  .service-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .service-card{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;transition:.22s;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+  .service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd5e1}
+  .service-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .service-num{width:34px;height:34px;border-radius:8px;background:var(--ink);color:white;display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:.3px}
+  .service-tag{font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+  .service-card h3{font-size:20px;line-height:1.2;letter-spacing:-.5px;color:var(--ink);margin-bottom:8px}
+  .service-card p{font-size:12.5px;line-height:1.65;color:var(--muted);margin-bottom:12px}
+  .service-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:15px}
+  .service-list li{font-size:11.5px;line-height:1.45;color:#475569;display:flex;gap:7px}
+  .service-list li::before{content:"✓";color:var(--green);font-weight:900;flex-shrink:0}
+  .service-start{font-size:10.5px;line-height:1.55;color:var(--muted);border-left:2px solid #fecdd3;padding-left:9px;margin-bottom:13px}
+  .service-start b{color:#334155}
+  .text-link{font-size:12px;font-weight:800;color:var(--red);display:inline-flex;align-items:center;gap:5px}
+  .text-link:hover{gap:8px;color:var(--red-dark)}
+
+  /* portfolio */
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .work-card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.22s;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+  .work-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd5e1}
+  .work-img{aspect-ratio:16/10;overflow:hidden;background:#e2e8f0;position:relative}
+  .work-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .work-card:hover .work-img img{transform:scale(1.04)}
+  .work-body{padding:14px 15px 16px}
+  .work-body .tag{font-size:9.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+  .work-body h3{font-size:14px;line-height:1.3;color:var(--ink);letter-spacing:-.2px;margin-bottom:5px}
+  .work-body p{font-size:11px;line-height:1.55;color:var(--muted)}
+  .work-body .text-link{margin-top:9px;font-size:10.5px}
+
+  /* mock browser cards */
+  .mock{width:100%;height:100%;background:#f1f5f9;display:flex;flex-direction:column}
+  .mock-bar{height:22px;background:#e2e8f0;display:flex;align-items:center;gap:4px;padding:0 7px;flex-shrink:0}
+  .mock-bar i{width:5px;height:5px;border-radius:50%;background:#cbd5e1;display:block}
+  .mock-bar i:nth-child(1){background:#f87171}
+  .mock-bar i:nth-child(2){background:#fbbf24}
+  .mock-bar i:nth-child(3){background:#4ade80}
+  .mock-body{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:linear-gradient(135deg,#0b1220,#16233f);color:white;overflow:hidden}
+  .mock-body.light{background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#0b1220}
+  .mock-brand{font-size:8px;font-weight:900;letter-spacing:.2px}
+  .mock-brand span{color:#38bdf8}
+  .mock-h{font-size:13px;line-height:1.15;font-weight:900;letter-spacing:-.3px;max-width:90%}
+  .mock-p{font-size:6.5px;line-height:1.45;color:#94a3b8;max-width:85%}
+  .mock-body.light .mock-p{color:#475569}
+  .mock-btn{width:46px;height:13px;border-radius:4px;background:#38bdf8;margin-top:2px}
+  .mock-cards{display:flex;gap:5px;margin-top:auto}
+  .mock-cards span{flex:1;height:26px;border-radius:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+  .mock-body.light .mock-cards span{background:white;border-color:#bfdbfe}
+
+  /* trust */
+  .trust-line{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:white;padding:23px 0}
+  .trust-line .container{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .trust-line .label{font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .trust-names{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+  .trust-names span{font-size:12px;font-weight:900;color:#334155;opacity:.78}
+  .trust-names span:hover{opacity:1;color:var(--ink)}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;text-align:center;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+  .stat b{display:block;font-size:clamp(1.6rem,3vw,2.1rem);font-weight:900;letter-spacing:-1px;color:var(--ink)}
+  .stat b em{font-style:normal;color:var(--red)}
+  .stat span{display:block;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+  /* process */
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+  .process-card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;position:relative;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+  .process-card::before{counter-increment:step;content:"0" counter(step);display:block;font-size:11px;font-weight:900;letter-spacing:1px;color:var(--red);margin-bottom:9px}
+  .process-card h3{font-size:14px;color:var(--ink);margin-bottom:5px;letter-spacing:-.2px}
+  .process-card p{font-size:11px;line-height:1.6;color:var(--muted)}
+
+  /* why */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .why-card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+  .why-icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:#fff1f2;color:var(--red);font-size:16px;margin-bottom:10px}
+  .why-card h3{font-size:13px;color:var(--ink);margin-bottom:5px}
+  .why-card p{font-size:11px;line-height:1.6;color:var(--muted)}
+
+  /* faq */
+  .faq-list{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:9px}
+  .faq-item{background:white;border:1px solid var(--line);border-radius:10px;padding:0 15px;box-shadow:0 4px 16px rgba(15,23,42,.03)}
+  .faq-item[open]{border-color:#fecdd3;box-shadow:0 8px 24px rgba(225,29,72,.06)}
+  .faq-item summary{list-style:none;cursor:pointer;padding:14px 0;font-size:12.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";color:var(--red);font-size:18px;font-weight:400;line-height:1;transition:.2s;flex-shrink:0}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{font-size:11.5px;line-height:1.7;color:var(--muted);padding:0 0 14px}
+
+  /* cta */
+  .cta{background:linear-gradient(112deg,#0b1220,#111c33 55%,#0b1220);color:white;border-radius:18px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+  .cta::after{content:"";position:absolute;width:300px;height:300px;right:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,72,.3),transparent 65%);filter:blur(20px)}
+  .cta h2{font-size:clamp(1.35rem,2.5vw,1.9rem);letter-spacing:-.7px;line-height:1.15;margin-bottom:6px}
+  .cta p{font-size:12px;line-height:1.65;color:#cbd5e1;max-width:540px}
+  .cta-actions{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+
+  /* footer */
+  .footer{background:white;border-top:1px solid var(--line);padding:44px 0 0}
+  .footer-grid{display:grid;grid-template-columns:1.5fr .8fr .8fr .9fr;gap:28px;padding-bottom:30px}
+  .footer-brand b{font-size:17px;color:var(--ink);font-weight:900}
+  .footer-brand b span{color:var(--red)}
+  .footer-brand p{font-size:11px;line-height:1.7;color:var(--muted);margin:8px 0;max-width:300px}
+  .footer-badge{display:inline-block;font-size:9px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:var(--green);background:#f0fdf4;border:1px solid #bbf7d0;padding:4px 7px;border-radius:5px}
+  .footer-col h4{font-size:10px;text-transform:uppercase;letter-spacing:.9px;color:var(--ink);margin-bottom:11px;font-weight:900}
+  .footer-col a{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+  .footer-col a:hover{color:var(--red)}
+  .footer-bottom{border-top:1px solid var(--line);padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+  .footer-bottom a:hover{color:var(--red)}
+
+  /* demo tag */
+  .demo-tag{position:fixed;left:14px;bottom:14px;z-index:99;display:flex;align-items:center;gap:7px;background:rgba(11,18,32,.94);border:1px solid rgba(251,191,36,.5);color:#fde68a;border-radius:999px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.2px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .demo-tag i{width:6px;height:6px;border-radius:50%;background:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.15)}
+
+  @media (max-width:1020px){
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-copy{max-width:720px}
+    .quote-card{max-width:560px}
+    .service-grid{grid-template-columns:1fr}
+    .work-grid{grid-template-columns:1fr 1fr}
+    .process-grid,.why-grid{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1.4fr .8fr .8fr}
+  }
+  @media (max-width:680px){
+    .container{padding:0 18px}
+    .nav{padding:12px 18px}
+    .nav-actions .btn-outline{display:none}
+    .hero{padding:42px 0 38px}
+    .hero h1{font-size:clamp(2rem,9vw,2.8rem);letter-spacing:-1.2px}
+    .hero-actions .btn{flex:1;min-width:150px}
+    .hero-stats{gap:12px 22px}
+    .hero-stat b{font-size:17px}
+    .quote-card{padding:18px}
+    .work-grid{grid-template-columns:1fr}
+    .process-grid,.why-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-brand{grid-column:span 2}
+    .cta{padding:24px}
+    .section-head h2{font-size:clamp(1.4rem,6vw,1.9rem)}
+  }
+  @media (max-width:430px){
+    .hero-actions .btn{flex:1 1 100%}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-brand{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-tag"><i></i> Webomedia-style clone demo · HoshiyarTech content</div>
+
+<div class="top-strip">
+  <div class="container">
+    <span>📍 Tilda, Raipur, Chhattisgarh · <b>Hindi-first technology media</b></span>
+    <div class="top-links">
+      <a href="tel:+916263555647">+91 62635 55647</a>
+      <a href="mailto:info@hoshiyartech.in">info@hoshiyartech.in</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="nav">
+    <a class="brand" href="/" aria-label="HoshiyarTech home">
+      <img src="/public/logo-256.webp" alt="HoshiyarTech" width="40" height="40" />
+      <div class="brand-name">Hoshiyar <span>Tech</span><small>Technology को अंदर से समझें</small></div>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#services" class="active">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQs</a>
+      <a href="/">Articles</a>
+      <a href="/store">Store</a>
+      <a href="/company">Company</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="/store">🛍️ Store</a>
+      <a class="btn btn-green" href="https://wa.me/916263555647" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn btn-red" href="#quote">Free Quote</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">Technology media &amp; digital solutions</div>
+        <h1>Technology ko <span class="red hi">aasaan</span> tareeke se samjhein.</h1>
+        <p class="lead">HoshiyarTech publishes practical Hindi tech guides and builds digital products, websites and content systems for creators, shops and small businesses. Clear scope, honest advice and complete handover.</p>
+        <div class="hero-checks">
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Clear scope</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Practical guides</span>
+          <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Complete handover</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#work">Explore our work <span>→</span></a>
+          <a class="btn btn-outline" href="#quote">Discuss your project</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>52+</b><span>Hindi articles</span></div>
+          <div class="hero-stat"><b>6</b><span>Digital products</span></div>
+          <div class="hero-stat"><b>7</b><span>Live websites</span></div>
+          <div class="hero-stat"><b>100%</b><span>Hindi-first</span></div>
+        </div>
+        <div class="hero-note">Tilda, Raipur · Serving readers and businesses across India · Quotes in INR</div>
+      </div>
+
+      <div class="quote-card" id="quote">
+        <div class="q-eyebrow">Free project consultation</div>
+        <h2>Let's start your project</h2>
+        <div class="q-sub">Get a clear scope and quote within 24 hours.</div>
+        <form onsubmit="sendQuote(event)">
+          <div class="field">
+            <label>Service needed <em>*</em></label>
+            <select id="q-service" required>
+              <option value="">Select a service</option>
+              <option>Website design &amp; development</option>
+              <option>Digital store setup</option>
+              <option>SEO &amp; content system</option>
+              <option>AI &amp; automation</option>
+              <option>Digital product / ebook</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Full name <em>*</em></label>
+            <input id="q-name" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp <em>*</em></label>
+            <div class="phone-row">
+              <div class="cc">🇮🇳 +91</div>
+              <input id="q-phone" type="tel" placeholder="10-digit mobile number" required />
+            </div>
+          </div>
+          <button class="btn btn-red" type="submit">Get quote on WhatsApp <span>→</span></button>
+          <div class="fine">By submitting, you agree to be contacted by our team. We respect your privacy and never sell submitted details.</div>
+          <div class="lock">🔒 Private enquiry. No obligation.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Digital solutions for your next stage</div>
+        <h2>Websites, stores, content and automation</h2>
+        <p>HoshiyarTech starts with your business process, then defines the pages, features and delivery scope. Everything is written down before work starts.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-top"><div class="service-num">01</div><div class="service-tag">For businesses &amp; creators</div></div>
+          <h3>Website Design &amp; Development</h3>
+          <p>A fast, mobile-first website shaped around what you sell, who buys it and how enquiries reach you.</p>
+          <ul class="service-list">
+            <li>Business, portfolio and content websites</li>
+            <li>Responsive pages, clean navigation and SEO basics</li>
+            <li>Contact forms, WhatsApp and call actions</li>
+            <li>Handover with admin access and documentation</li>
+          </ul>
+          <div class="service-start"><b>Start with:</b> Share your business, pages needed and current website (if any).</div>
+          <a class="text-link" href="#quote">Discuss your website →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top"><div class="service-num">02</div><div class="service-tag">For shops &amp; digital sellers</div></div>
+          <h3>Digital Store Setup</h3>
+          <p>Sell ebooks, planners, templates or physical products with a clean catalogue and a checkout that works.</p>
+          <ul class="service-list">
+            <li>Product pages, pricing, previews and badges</li>
+            <li>Payhip, Razorpay or UPI-ready checkout flow</li>
+            <li>Instant download and order confirmation</li>
+            <li>Store analytics and basic launch checklist</li>
+          </ul>
+          <div class="service-start"><b>Start with:</b> Share your product count, price range and selling platform.</div>
+          <a class="text-link" href="#quote">Discuss your store →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top"><div class="service-num">03</div><div class="service-tag">For long-term visibility</div></div>
+          <h3>SEO &amp; Content Systems</h3>
+          <p>Publish useful content consistently with a structure that search engines and readers can both understand.</p>
+          <ul class="service-list">
+            <li>Keyword and topic planning in Hindi / English</li>
+            <li>Article structure, internal links and metadata</li>
+            <li>Sitemap, schema and prerender setup</li>
+            <li>Google Search Console and publishing checklist</li>
+          </ul>
+          <div class="service-start"><b>Start with:</b> Share your niche, current content and target audience.</div>
+          <a class="text-link" href="#quote">Discuss content →</a>
+        </article>
+
+        <article class="service-card">
+          <div class="service-top"><div class="service-num">04</div><div class="service-tag">For repetitive work</div></div>
+          <h3>AI &amp; Business Automation</h3>
+          <p>Use AI and simple automation to reduce repetitive work while keeping human review where it matters.</p>
+          <ul class="service-list">
+            <li>AI-assisted content and document workflows</li>
+            <li>Lead routing, follow-ups and notifications</li>
+            <li>WhatsApp / form / sheet integrations</li>
+            <li>Human approval and exception handling</li>
+          </ul>
+          <div class="service-start"><b>Start with:</b> Describe the repeated task, monthly volume and approval rules.</div>
+          <a class="text-link" href="#quote">Discuss automation →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" id="work">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Live work &amp; digital products</div>
+        <h2>Explore what we have built</h2>
+        <p>Real websites, a growing Hindi tech publication and practical digital products — not just design mockups.</p>
+      </div>
+      <div class="work-grid">
+        <a class="work-card" href="https://maabanjaridham.web.app" target="_blank" rel="noopener">
+          <div class="work-img"><img src="assets/maabanjari.png" alt="Maa Banjari Dham website" loading="lazy" /></div>
+          <div class="work-body">
+            <div class="tag">Temple &amp; community</div>
+            <h3>Maa Banjari Dham, Khapri</h3>
+            <p>Darshan timings, notices, gallery and trust information for a local temple.</p>
+            <span class="text-link">View live site →</span>
+          </div>
+        </a>
+
+        <a class="work-card" href="https://www.hoshiyartech.in/" target="_blank" rel="noopener">
+          <div class="work-img"><img src="preview-desktop.png" alt="HoshiyarTech Hindi tech blog" loading="lazy" /></div>
+          <div class="work-body">
+            <div class="tag">Hindi tech publication</div>
+            <h3>HoshiyarTech Blog</h3>
+            <p>52+ practical guides across AI, mobile, internet and creator technology.</p>
+            <span class="text-link">View live site →</span>
+          </div>
+        </a>
+
+        <a class="work-card" href="https://www.hoshiyartech.in/store" target="_blank" rel="noopener">
+          <div class="work-img"><img src="/public/ai-se-kamai-50-tarike-banner.webp" alt="HoshiyarTech digital product" loading="lazy" /></div>
+          <div class="work-body">
+            <div class="tag">Digital product store</div>
+            <h3>HoshiyarTech Store</h3>
+            <p>Planners, ebooks and creator templates with instant Payhip checkout.</p>
+            <span class="text-link">View store →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-line">
+    <div class="container">
+      <span class="label">Trusted by readers &amp; local businesses</span>
+      <div class="trust-names">
+        <span>HoshiyarEdu</span>
+        <span>HoshiyarStock</span>
+        <span>Maa Banjari Dham</span>
+        <span>Shivchandrika</span>
+        <span>VD Public School</span>
+        <span>ABC Public School</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-head center" style="margin-bottom:22px">
+        <div class="eyebrow">By the numbers</div>
+        <h2>Built for readers, creators and small businesses</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>52<em>+</em></b><span>Hindi articles</span></div>
+        <div class="stat"><b>6</b><span>Digital products</span></div>
+        <div class="stat"><b>7</b><span>Live websites</span></div>
+        <div class="stat"><b>8</b><span>Tech categories</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">From brief to launch</div>
+        <h2>A simple, transparent process</h2>
+        <p>Agree the scope, review the design, follow the build and check the finished site before launch.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-card"><h3>Discover</h3><p>Understand your business, audience, pages and the action you want visitors to take.</p></div>
+        <div class="process-card"><h3>Design</h3><p>Wireframe the layout, choose the visual direction and get your approval before development.</p></div>
+        <div class="process-card"><h3>Build</h3><p>Develop the pages, connect forms and checkout, then test on mobile and desktop.</p></div>
+        <div class="process-card"><h3>Launch</h3><p>Final quality check, handover, admin access and a simple guide for future updates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why HoshiyarTech</div>
+        <h2>Clear advice. Practical execution.</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🇮🇳</div><h3>Hindi-first</h3><p>Content and guidance in simple Hindi, with English technical terms explained.</p></div>
+        <div class="why-card"><div class="why-icon">🧭</div><h3>Clear scope</h3><p>Pages, features, milestones and pricing agreed before work starts.</p></div>
+        <div class="why-card"><div class="why-icon">⚡</div><h3>Mobile-first</h3><p>Designed and tested for the phones most visitors actually use.</p></div>
+        <div class="why-card"><div class="why-icon">🤝</div><h3>Complete handover</h3><p>Admin access, documentation and a support path after launch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" id="faq">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow">Frequently asked questions</div>
+        <h2>Questions before you start?</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What kind of websites does HoshiyarTech build?</summary>
+          <p>Business websites, portfolio sites, content publications, temple/community sites and small digital stores. Each project is scoped around the pages, features and enquiry flow you actually need.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does a website cost?</summary>
+          <p>Pricing depends on the number of pages, features, content and integrations. Share your requirement through the quote form and you will get a written scope with a clear price — no hidden add-ons.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you provide Hindi content as well?</summary>
+          <p>Yes. HoshiyarTech is Hindi-first. Articles, product pages and website copy can be written in Hindi, English or a practical mix of both.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can you set up a digital product store?</summary>
+          <p>Yes. We can set up product pages, previews, pricing, checkout links and instant download delivery using Payhip or a similar platform.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What happens after launch?</summary>
+          <p>You get admin access and a handover guide. Ongoing maintenance, content updates and support can be discussed as a separate plan.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Tell us what you need</h2>
+          <p>Share your name, contact number and service. HoshiyarTech will follow up with scope questions and a written quote.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-red" href="https://wa.me/916263555647" target="_blank" rel="noopener">💬 WhatsApp us</a>
+          <a class="btn btn-outline" href="#quote">Get a free quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <b>Hoshiyar <span>Tech</span></b>
+        <p>Practical technology guides, digital products and web solutions from Tilda, Raipur, Chhattisgarh.</p>
+        <span class="footer-badge">Udyam Registered (MSME)</span>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="/">Articles</a>
+        <a href="/store">Store</a>
+        <a href="/company">About us</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Website development</a>
+        <a href="#services">Digital store setup</a>
+        <a href="#services">SEO &amp; content</a>
+        <a href="#services">AI &amp; automation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/license">License</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 HoshiyarTech. All rights reserved.</span>
+      <span>+91 62635 55647 · info@hoshiyartech.in · Tilda, Raipur, Chhattisgarh</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function sendQuote(e){
+    e.preventDefault();
+    const service = document.getElementById("q-service").value;
+    const name = document.getElementById("q-name").value.trim();
+    const phone = document.getElementById("q-phone").value.trim();
+    if(!service || !name || !phone){
+      alert("Please fill service, name and phone number.");
+      return;
+    }
+    const msg = "Namaste HoshiyarTech!\n\nName: " + name + "\nPhone: " + phone + "\nService: " + service + "\n\nPlease share the scope and quote.";
+    window.open("https://wa.me/916263555647?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  // simple mobile menu
+  const menuBtn = document.querySelector(".menu-btn");
+  const navLinks = document.querySelector(".nav-links");
+  if(menuBtn && navLinks){
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.style.display === "flex";
+      navLinks.style.display = open ? "" : "flex";
+      navLinks.style.position = "absolute";
+      navLinks.style.top = "66px";
+      navLinks.style.left = "16px";
+      navLinks.style.right = "16px";
+      navLinks.style.background = "white";
+      navLinks.style.border = "1px solid #e2e8f0";
+      navLinks.style.borderRadius = "12px";
+      navLinks.style.padding = "10px";
+      navLinks.style.flexDirection = "column";
+      navLinks.style.alignItems = "stretch";
+      navLinks.style.boxShadow = "0 18px 40px rgba(15,23,42,.12)";
+    });
+  }
+</script>
+</body>
+</html>

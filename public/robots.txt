@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /login
+Disallow: /write
+Disallow: /edit/
+Disallow: /admin
 Sitemap: https://hoshiyartech.in/sitemap.xml

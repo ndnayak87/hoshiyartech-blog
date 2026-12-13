@@ -1,12 +1,26 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { subscribePush, isSubscribed } from "../lib/notify";
+import { CONTACT } from "../lib/company";
 
-export default function Header({ search, setSearch }) {
+const SECTIONS = [
+  { label: "Services", to: "/#services" },
+  { label: "Articles", to: "/#articles" },
+  { label: "Work", to: "/#work" },
+  { label: "Process", to: "/#process" },
+  { label: "FAQs", to: "/#faq" },
+  { label: "Store", to: "/store" },
+  { label: "Company", to: "/company" },
+  { label: "Contact", to: "/contact" },
+];
+
+export default function Header({ setSearch }) {
   const { isAdmin, user, logout } = useAuth();
   const nav = useNavigate();
+  const { pathname } = useLocation();
   const [bell, setBell] = useState(isSubscribed() ? "on" : "off");
+  const [mobile, setMobile] = useState(false);
 
   useEffect(() => {
     const on = () => setBell("on");
@@ -14,43 +28,112 @@ export default function Header({ search, setSearch }) {
     return () => window.removeEventListener("push-sub", on);
   }, []);
 
+  useEffect(() => { setMobile(false); }, [pathname]);
+
   async function ring() {
-    if (bell === "on") { alert("🔔 Notification pehle se ON hai! Naya article aate hi khabar milegi!"); return; }
+    if (bell === "on") {
+      alert("🔔 Notification pehle se ON hai! Naya article aate hi khabar milegi!");
+      return;
+    }
     setBell("...");
     const r = await subscribePush();
-    if (r.ok) { setBell("on"); alert("🔔 Done! Ab naya article aate hi notification milegi!"); }
-    else { setBell("off"); alert("⚠️ " + r.error); }
+    if (r.ok) {
+      setBell("on");
+      alert("🔔 Done! Ab naya article aate hi notification milegi!");
+    } else {
+      setBell("off");
+      alert("⚠️ " + r.error);
+    }
   }
 
+  function clearSearch() {
+    if (setSearch) setSearch("");
+    window.scrollTo(0, 0);
+  }
+
+  const active = (to) => (pathname === to ? "active" : "");
+
   return (
-    <header className="header">
-      <div className="nav">
-        <Link to="/" className="brand" onClick={() => { setSearch(""); window.scrollTo(0, 0); }}>
-          <img src="/logo.jpg" alt="Hoshiyar Tech"
-            onError={(e) => { e.target.style.display = "none"; }} />
-          <h1>Hoshiyar <span>Tech</span><small>Technology को अंदर से समझें</small></h1>
-        </Link>
-        <div className="nav-actions">
-          <button className="btn btn-ghost btn-small" onClick={ring} title="Naye article ki khabar!">
-            {bell === "on" ? "🔔 ON" : bell === "..." ? "⏳..." : "🔔 Notify Me"}
-          </button>
-          <button className="btn btn-ghost btn-small co-btn" onClick={() => nav("/company")} title="HoshiyarTech Company!">
-            <img src="/logo.jpg" alt="H" /> Company
-          </button>
-          <input className="search" placeholder="🔍 Search karo..."
-            value={search} onChange={(e) => setSearch(e.target.value)} />
-          {isAdmin ? (
-            <>
-              <span className="who">👑 {user}</span>
-              <button className="btn btn-primary btn-small" onClick={() => nav("/write")}>✍️ Likho</button>
-              <button className="btn btn-ghost btn-small" onClick={() => nav("/admin")}>Admin</button>
-              <button className="btn btn-ghost btn-small" onClick={() => { logout(); nav("/"); }}>Logout</button>
-            </>
-          ) : (
-            <button className="btn btn-primary btn-small" onClick={() => nav("/login")}>🔐 Admin Login</button>
-          )}
+    <>
+      <div className="top-strip">
+        <div className="container">
+          <span>📍 Tilda, Raipur, Chhattisgarh · <b>Hindi-first technology media</b></span>
+          <div className="top-links">
+            <a href={`tel:${CONTACT.phoneRaw}`}>📞 {CONTACT.phone}</a>
+            <a className="hide-mobile" href={`mailto:${CONTACT.email}`}>✉️ {CONTACT.email}</a>
+            <button className="top-btn" onClick={ring} title="Naye article ki notification">
+              {bell === "on" ? "🔔 Notify ON" : bell === "..." ? "⏳ ..." : "🔔 Notify"}
+            </button>
+            {isAdmin ? (
+              <>
+                <span className="hide-mobile">👑 {user}</span>
+                <button className="top-btn" onClick={() => nav("/write")}>✍️ Write</button>
+                <button className="top-btn" onClick={() => nav("/admin")}>Admin</button>
+                <button className="top-btn" onClick={() => { logout(); nav("/"); }}>Logout</button>
+              </>
+            ) : (
+              <Link to="/login">Admin Login</Link>
+            )}
+          </div>
         </div>
       </div>
-    </header>
+
+      <header className="header">
+        <div className="nav">
+          <Link to="/" className="brand" onClick={clearSearch}>
+            <img
+              src="/logo-256.webp"
+              alt="Hoshiyar Tech"
+              width="40"
+              height="40"
+              onError={(e) => { e.target.style.display = "none"; }}
+            />
+            <div className="brand-name">
+              Hoshiyar <span>Tech</span>
+              <small>Technology को अंदर से समझें</small>
+            </div>
+          </Link>
+
+          <nav className="nav-links" aria-label="Main navigation">
+            {SECTIONS.map((s) => (
+              <Link key={s.label} to={s.to} className={active(s.to)}>
+                {s.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="nav-actions">
+            <Link className="btn btn-outline" to="/store">🛍️ Store</Link>
+            <a className="btn btn-green" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
+              💬 WhatsApp
+            </a>
+            <Link className="btn btn-red" to="/#quote">Free Quote</Link>
+            <button
+              className="menu-btn"
+              aria-label="Menu"
+              aria-expanded={mobile}
+              onClick={() => setMobile((v) => !v)}
+            >
+              {mobile ? "✕" : "☰"}
+            </button>
+          </div>
+        </div>
+
+        <div className={"mobile-menu" + (mobile ? " open" : "")}>
+          {SECTIONS.map((s) => (
+            <Link key={s.label} to={s.to} onClick={() => setMobile(false)}>
+              {s.label}
+            </Link>
+          ))}
+          <div className="mobile-actions">
+            <Link className="btn btn-outline" to="/store" onClick={() => setMobile(false)}>🛍️ Store</Link>
+            <a className="btn btn-green" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
+              💬 WhatsApp
+            </a>
+            <Link className="btn btn-red" to="/#quote" onClick={() => setMobile(false)}>Free Quote</Link>
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

@@ -30,8 +30,23 @@ npm run build # production build -> dist/
 |---|---|
 | `/` | sab |
 | `/post/:id` | sab |
+| `/store` | sab |
+| `/store/thank-you` | payment ke baad (resend link) |
+| `/store/download` | sirf valid order token ke saath |
 | `/login` | sab |
 | `/write`, `/edit/:id`, `/admin` | sirf admin (login ke baad) |
+
+## Store — automatic delivery
+
+Razorpay payment ke baad buyer ko email par download link automatically jaata hai.
+
+- Backend: `functions/` (Razorpay webhook → Firestore `orders` → Resend email)
+- Setup guide: **`functions/README.md`**
+- Frontend env (`.env`): `VITE_CHECKOUT_URL`, `VITE_FUNCTIONS_BASE`
+- Price / checkout link: `src/lib/storePage.js` (`PRODUCT`)
+
+`VITE_CHECKOUT_URL` set karte hi store page par **Buy now** button aata hai.
+Usse pehle purana waitlist form hi dikhta hai.
 
 ## Purani CDN wali site
 

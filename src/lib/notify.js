@@ -17,6 +17,7 @@ export async function subscribePush() {
     if (perm !== "granted") return { ok: false, error: "Notification Allow nahi kiya! Bell dabakar Allow karo." };
 
     const reg = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    await navigator.serviceWorker.ready; // Active hone ka wait!
     const messaging = getMessaging(app);
     const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
     if (!token) return { ok: false, error: "Token nahi bana, dobara try karo!" };

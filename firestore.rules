@@ -15,5 +15,20 @@ service cloud.firestore {
       allow create: if true;
       allow read, update, delete: if false;
     }
+    // Store launch waitlist: email save karne ki permission,
+    // padhna sirf Firebase console se
+    match /waitlist/{docId} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'date', 'source'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 5
+        && request.resource.data.email.size() < 120
+        && request.resource.data.date is string;
+      allow read, update, delete: if false;
+    }
+    // Orders: sirf Cloud Functions (Admin SDK) se.
+    // Client se read/write band — email, token aur download links private rahein.
+    match /orders/{docId} {
+      allow read, write: if false;
+    }
   }
 }

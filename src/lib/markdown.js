@@ -20,6 +20,6 @@ marked.use({
 });
 
 export function renderMarkdown(md) {
-  const html = marked.parse(md || "");
+  const html = marked.parse(md || "").replace(/<img /g, '<img loading="lazy" decoding="async" ');
   return DOMPurify.sanitize(html);
 }

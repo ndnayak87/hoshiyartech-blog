@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HoshiyarTech — Visiting Card</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:Arial,Helvetica,sans-serif;display:flex;flex-direction:column;align-items:center;gap:30px;padding:40px 20px;min-height:100vh}
+  h2{color:#fff}
+  .card{width:1050px;height:600px;border-radius:22px;overflow:hidden;display:flex;position:relative}
+  .front{background:linear-gradient(135deg,#0b1020 60%,#12325e 100%);color:#fff}
+  .back{background:linear-gradient(135deg,#f59e0b,#f97316);color:#3a2400}
+  .left{flex:1.2;display:flex;flex-direction:column;justify-content:center;padding:60px}
+  .left img{width:150px;height:150px;border-radius:50%;border:5px solid #38bdf8;object-fit:cover;background:#fff;margin-bottom:20px}
+  .left h1{font-size:72px}
+  .left h1 span{color:#38bdf8}
+  .left .tag{font-size:34px;color:#9aa6c7;margin-top:6px}
+  .right{flex:1;background:rgba(255,255,255,.06);display:flex;flex-direction:column;justify-content:center;padding:60px;gap:16px;font-size:34px}
+  .back .full{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px}
+  .back img{width:170px;height:170px;border-radius:50%;border:6px solid #fff;object-fit:cover;background:#fff}
+  .back h1{font-size:76px}
+  .back .sites{font-size:36px;font-weight:800}
+  .back .num{font-size:44px;font-weight:900}
+  p.note{color:#fff;font-size:18px;text-align:center;max-width:900px}
+  @media print{body{background:#fff;padding:0}.card{border-radius:0}p.note,h2{display:none}}
+</style>
+</head>
+<body>
+<h2>FRONT (3.5 x 2 inch ratio)</h2>
+<div class="card front">
+  <div class="left">
+    <img src="/logo.jpg" alt="HoshiyarTech" />
+    <h1>Narendra <span>Nayak</span></h1>
+    <div class="tag">Founder, HoshiyarTech<br />Web & App Developer</div>
+  </div>
+  <div class="right">
+    <div>📱 62635 55647</div>
+    <div>🌐 hoshiyartech.in</div>
+    <div>🎓 hoshiyaredu.in</div>
+    <div>📍 Tilda, Raipur (C.G.)</div>
+  </div>
+</div>
+<h2>BACK</h2>
+<div class="card back">
+  <div class="full">
+    <img src="/logo.jpg" alt="HoshiyarTech" />
+    <h1>HoshiyarTech</h1>
+    <div class="sites">🌐 Website &nbsp; 📱 Mobile App</div>
+    <div class="num">📞 62635 55647</div>
+  </div>
+</div>
+<p class="note">Screenshot lo ya Print → PDF! Card wale ko file de do! Standard size: 3.5 x 2 inch! 100 cards ~₹150-250!</p>
+</body>
+</html>

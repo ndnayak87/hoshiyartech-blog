@@ -3,6 +3,31 @@ import { useNavigate, useParams, Link } from "react-router-dom";
 import { renderMarkdown } from "../lib/markdown";
 import { useAuth } from "../lib/auth";
 
+const SITE = "https://hoshiyartech.in";
+const DEFAULT_DESC =
+  "HoshiyarTech — Technology को अंदर से समझें. AI, Mobile, Car, Tractor, Computer aur har technology aasaan Hindi me. Har hafte naye articles.";
+
+function setMeta(attr, key, content) {
+  const sel = attr === "property" ? `meta[property="${key}"]` : `meta[name="${key}"]`;
+  let el = document.querySelector(sel);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+
+function setCanonical(href) {
+  let el = document.querySelector('link[rel="canonical"]');
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", "canonical");
+    document.head.appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+
 export default function Post({ blogs, onDelete }) {
   const { id } = useParams();
   const nav = useNavigate();
@@ -10,10 +35,64 @@ export default function Post({ blogs, onDelete }) {
   const blog = blogs.find((b) => b.id === id || b.slug === id);
 
   useEffect(() => {
-    document.title = blog ? `${blog.title} — HoshiyarTech` : "HoshiyarTech";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta && blog) meta.setAttribute("content", blog.excerpt || blog.title);
-    return () => { document.title = "Hoshiyar Tech — Technology को अंदर से समझें"; };
+    if (!blog) return;
+    const url = `${SITE}/post/${blog.slug || blog.id}`;
+    const img = blog.image
+      ? (blog.image.startsWith("http") ? blog.image : `${SITE}${blog.image}`)
+      : `${SITE}/logo.jpg`;
+    const desc = blog.excerpt || blog.title;
+
+    document.title = `${blog.seoTitle || blog.title} — HoshiyarTech`;
+    setMeta("name", "description", desc);
+    setMeta("name", "keywords", (blog.tags || []).join(", "));
+    setCanonical(url);
+    setMeta("property", "og:type", "article");
+    setMeta("property", "og:url", url);
+    setMeta("property", "og:title", blog.title);
+    setMeta("property", "og:description", desc);
+    setMeta("property", "og:image", img);
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", blog.title);
+    setMeta("name", "twitter:description", desc);
+    setMeta("name", "twitter:image", img);
+
+    const article = {
+      "@type": "Article",
+      headline: blog.title,
+      description: desc,
+      image: [img],
+      author: { "@type": "Organization", name: blog.author || "HoshiyarTech" },
+      publisher: { "@type": "Organization", name: "HoshiyarTech" },
+      datePublished: blog.date,
+      dateModified: blog.date,
+      mainEntityOfPage: url,
+    };
+    const graph = [article];
+    if (Array.isArray(blog.faq) && blog.faq.length) {
+      graph.push({
+        "@type": "FAQPage",
+        mainEntity: blog.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      });
+    }
+    let ld = document.getElementById("post-jsonld");
+    if (!ld) {
+      ld = document.createElement("script");
+      ld.id = "post-jsonld";
+      ld.type = "application/ld+json";
+      document.head.appendChild(ld);
+    }
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+
+    return () => {
+      document.title = "Hoshiyar Tech — Technology को अंदर से समझें";
+      setMeta("name", "description", DEFAULT_DESC);
+      const old = document.getElementById("post-jsonld");
+      if (old) old.remove();
+    };
   }, [blog]);
 
   if (!blog) {
@@ -35,7 +114,7 @@ export default function Post({ blogs, onDelete }) {
         <div className="meta"><div className="dot">{(blog.author || "H")[0]}</div><span>{blog.author}</span></div>
         {blog.image ? (
           <figure className="post-fig">
-            <img className="post-img" src={blog.image} alt={blog.title} />
+            <img className="post-img" src={blog.image} alt={blog.imageAlt || blog.title} />
             {blog.imageCredit && <figcaption>{blog.imageCredit}</figcaption>}
           </figure>
         ) : (
@@ -52,7 +131,6 @@ export default function Post({ blogs, onDelete }) {
           }}>🗑️ Delete</button>
         </div>
       )}
-      <div className="footer">Made by <b>HoshiyarTech</b> • <a className="wa-link" target="_blank" rel="noreferrer" href="https://wa.me/918871626560?text=Namaste!%20Mujhe%20HoshiyarTech%20ke%20baare%20me%20baat%20karni%20hai%20%F0%9F%99%8F">💬</a></div>
     </div>
   );
 }
