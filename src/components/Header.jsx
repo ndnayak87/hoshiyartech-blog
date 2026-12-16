@@ -3,6 +3,13 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { subscribePush, isSubscribed } from "../lib/notify";
 import { CONTACT } from "../lib/company";
+import {
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  ShoppingBagIcon,
+  WhatsAppIcon,
+} from "./Icons";
 
 const SECTIONS = [
   { label: "Services", to: "/#services" },
@@ -57,22 +64,20 @@ export default function Header({ setSearch }) {
     <>
       <div className="top-strip">
         <div className="container">
-          <span>📍 Tilda, Raipur, Chhattisgarh · <b>Hindi-first technology media</b></span>
+          <span className="top-loc"><MapPinIcon size={13} /> Tilda, Raipur, Chhattisgarh · <b>Hindi-first technology media</b></span>
           <div className="top-links">
-            <a href={`tel:${CONTACT.phoneRaw}`}>📞 {CONTACT.phone}</a>
-            <a className="hide-mobile" href={`mailto:${CONTACT.email}`}>✉️ {CONTACT.email}</a>
+            <a href={`tel:${CONTACT.phoneRaw}`}><PhoneIcon size={13} /> {CONTACT.phone}</a>
+            <a className="hide-mobile" href={`mailto:${CONTACT.email}`}><MailIcon size={13} /> {CONTACT.email}</a>
             <button className="top-btn" onClick={ring} title="Naye article ki notification">
               {bell === "on" ? "🔔 Notify ON" : bell === "..." ? "⏳ ..." : "🔔 Notify"}
             </button>
-            {isAdmin ? (
+            {isAdmin && (
               <>
                 <span className="hide-mobile">👑 {user}</span>
                 <button className="top-btn" onClick={() => nav("/write")}>✍️ Write</button>
                 <button className="top-btn" onClick={() => nav("/admin")}>Admin</button>
                 <button className="top-btn" onClick={() => { logout(); nav("/"); }}>Logout</button>
               </>
-            ) : (
-              <Link to="/login">Admin Login</Link>
             )}
           </div>
         </div>
@@ -103,9 +108,9 @@ export default function Header({ setSearch }) {
           </nav>
 
           <div className="nav-actions">
-            <Link className="btn btn-outline" to="/store">🛍️ Store</Link>
+            <Link className="btn btn-outline" to="/store"><ShoppingBagIcon size={16} /> Store</Link>
             <a className="btn btn-green" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
-              💬 WhatsApp
+              <WhatsAppIcon size={16} /> WhatsApp
             </a>
             <Link className="btn btn-red" to="/#quote">Free Quote</Link>
             <button
@@ -126,9 +131,9 @@ export default function Header({ setSearch }) {
             </Link>
           ))}
           <div className="mobile-actions">
-            <Link className="btn btn-outline" to="/store" onClick={() => setMobile(false)}>🛍️ Store</Link>
+            <Link className="btn btn-outline" to="/store" onClick={() => setMobile(false)}><ShoppingBagIcon size={16} /> Store</Link>
             <a className="btn btn-green" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
-              💬 WhatsApp
+              <WhatsAppIcon size={16} /> WhatsApp
             </a>
             <Link className="btn btn-red" to="/#quote" onClick={() => setMobile(false)}>Free Quote</Link>
           </div>

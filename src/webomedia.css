@@ -55,6 +55,8 @@ button,input,select,textarea{font:inherit}
 .top-strip .container{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 24px;flex-wrap:wrap}
 .top-strip b{color:#fff}
 .top-strip a:hover{color:#fda4af}
+.top-strip .top-loc,.top-strip .top-links a{display:inline-flex;align-items:center;gap:5px}
+.top-strip svg{flex:0 0 auto;opacity:.92}
 .top-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .top-links .top-btn{background:transparent;border:0;color:#cbd5e1;font-size:11.5px;font-weight:700;cursor:pointer;padding:0}
 .top-links .top-btn:hover{color:#fda4af}
@@ -268,10 +270,30 @@ button,input,select,textarea{font:inherit}
 .footer-col a{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
 .footer-col a:hover{color:var(--red)}
 .footer-bottom{border-top:1px solid var(--line);padding:15px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.footer-bottom a{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
 .footer-bottom a:hover{color:var(--red)}
-.footer-social{display:flex;align-items:center;gap:8px;margin-top:13px}
-.footer-social .fs-ic{width:30px;height:30px;border-radius:8px}
-.footer-social .fs-ic svg{width:15px;height:15px}
+.footer-bottom .footer-contact{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.footer-bottom .footer-contact svg{opacity:.7}
+.footer-social{display:flex;align-items:center;gap:8px;margin-top:13px;flex-wrap:wrap}
+.footer-social .fs-ic{
+  width:34px;height:34px;border-radius:10px;
+  background:#fff;border:1px solid #e2e8f0;color:#64748b;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.footer-social .fs-ic svg{width:17px;height:17px}
+.footer-social .fs-ic.wa{color:#25d366}
+.footer-social .fs-ic.ig{color:#e4405f}
+.footer-social .fs-ic.fb{color:#1877f2}
+.footer-social .fs-ic.yt{color:#ff0000}
+.footer-social .fs-ic.tg{color:#229ed9}
+.footer-social .fs-ic.mail{color:#0f172a}
+.footer-social a.fs-ic:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.12);color:#fff}
+.footer-social a.fs-ic.wa:hover{background:#25d366;border-color:#25d366}
+.footer-social a.fs-ic.ig:hover{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);border-color:transparent}
+.footer-social a.fs-ic.fb:hover{background:#1877f2;border-color:#1877f2}
+.footer-social a.fs-ic.yt:hover{background:#ff0000;border-color:#ff0000}
+.footer-social a.fs-ic.tg:hover{background:#229ed9;border-color:#229ed9}
+.footer-social a.fs-ic.mail:hover{background:#0f172a;border-color:#0f172a}
 .footer-contact{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
 
 /* ---------- existing app compatibility ---------- */
@@ -553,6 +575,7 @@ button,input,select,textarea{font:inherit}
 .contact-map iframe{display:block;width:100%;height:280px;border:0}
 .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 30px}
 .contact-card{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 6px 24px rgba(15,23,42,.04)}
+.contact-card .contact-ic{width:40px;height:40px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);margin-bottom:4px}
 .contact-card span{font-size:22px}
 .contact-card b{font-size:14px;color:var(--ink)}
 .contact-card small{font-size:12.5px;color:var(--muted);word-break:break-word}

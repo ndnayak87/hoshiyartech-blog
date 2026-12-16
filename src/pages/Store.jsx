@@ -4,6 +4,7 @@ import { addDoc, collection } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { ALL_PRODUCTS, STORE } from "../lib/storePage";
 import { CONTACT } from "../lib/company";
+import { InstagramIcon, ShoppingBagIcon } from "../components/Icons";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -206,7 +207,7 @@ export default function Store() {
     <div className="store-page">
       <div className="container">
         <section className="store-intro">
-          <span className="store-eyebrow">🛍️ {STORE.eyebrow}</span>
+          <span className="store-eyebrow"><ShoppingBagIcon size={14} /> {STORE.eyebrow}</span>
           <h1>{STORE.title}</h1>
           <p className="store-lead">{STORE.subtitle}</p>
           <div className="store-actions">
@@ -219,7 +220,7 @@ export default function Store() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              📸 Follow {CONTACT.instagramHandle}
+              <InstagramIcon size={16} /> Follow {CONTACT.instagramHandle}
             </a>
           </div>
           <div className="store-stats">

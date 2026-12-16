@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
 import { SEED_BLOGS, CATEGORIES } from "../lib/seed";
 import { SERVICES, PROJECTS, WHY, FAQ, CONTACT } from "../lib/company";
+import {
+  BadgeCheckIcon,
+  InstagramIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from "../components/Icons";
 
 export default function Company() {
   return (
@@ -146,34 +153,34 @@ export default function Company() {
         {/* Contact */}
         <section className="co-sec">
           <div className="co-sec-head">
-            <h2>📞 Connect</h2>
+            <h2>Connect</h2>
             <p>Sawaal ho ya project — seedhe baat karein. Reply aam taur par 24 ghante me.</p>
           </div>
           <div className="co-contact">
             <div className="co-contact-card">
               <div className="co-row">
-                <span className="ic">✉️</span>
+                <span className="ic"><MailIcon size={17} /></span>
                 <div>
                   <small>Email</small>
                   <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
                 </div>
               </div>
               <div className="co-row">
-                <span className="ic">📞</span>
+                <span className="ic"><PhoneIcon size={17} /></span>
                 <div>
                   <small>Phone</small>
                   <a href={`tel:${CONTACT.phoneRaw}`}>{CONTACT.phone}</a>
                 </div>
               </div>
               <div className="co-row">
-                <span className="ic">📍</span>
+                <span className="ic"><MapPinIcon size={17} /></span>
                 <div>
                   <small>Address</small>
                   <span>{CONTACT.address}</span>
                 </div>
               </div>
               <div className="co-row">
-                <span className="ic">📸</span>
+                <span className="ic"><InstagramIcon size={17} /></span>
                 <div>
                   <small>Instagram</small>
                   <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">
@@ -182,7 +189,7 @@ export default function Company() {
                 </div>
               </div>
               <div className="co-row">
-                <span className="ic">🏛️</span>
+                <span className="ic"><BadgeCheckIcon size={17} /></span>
                 <div>
                   <small>Registration</small>
                   <span>{CONTACT.registration}</span>

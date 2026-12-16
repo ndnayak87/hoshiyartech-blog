@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CONTACT } from "../lib/company";
+import { InstagramIcon, MailIcon, MapPinIcon, PhoneIcon } from "../components/Icons";
 
 export default function Contact() {
   return (
@@ -26,22 +27,22 @@ export default function Contact() {
 
         <div className="contact-grid">
           <a className="contact-card" href={`mailto:${CONTACT.email}`}>
-            <span>✉️</span>
+            <span className="contact-ic"><MailIcon size={21} /></span>
             <b>Email</b>
             <small>{CONTACT.email}</small>
           </a>
           <a className="contact-card" href={`tel:${CONTACT.phoneRaw}`}>
-            <span>📞</span>
+            <span className="contact-ic"><PhoneIcon size={21} /></span>
             <b>Phone / WhatsApp</b>
             <small>{CONTACT.phone}</small>
           </a>
           <div className="contact-card">
-            <span>📍</span>
+            <span className="contact-ic"><MapPinIcon size={21} /></span>
             <b>Location</b>
             <small>{CONTACT.address}</small>
           </div>
           <a className="contact-card" href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">
-            <span>📸</span>
+            <span className="contact-ic"><InstagramIcon size={21} /></span>
             <b>Instagram</b>
             <small>{CONTACT.instagramHandle}</small>
           </a>

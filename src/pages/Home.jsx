@@ -4,6 +4,7 @@ import { CATEGORIES } from "../lib/seed";
 import { cardThumb } from "../lib/img";
 import { ALL_PRODUCTS } from "../lib/storePage";
 import { CONTACT } from "../lib/company";
+import { WhatsAppIcon } from "../components/Icons";
 
 const SERVICES = [
   {
@@ -230,7 +231,7 @@ export default function Home({ blogs, search, setSearch }) {
                   <input id="quote-phone" name="phone" type="tel" inputMode="tel" placeholder="98765 43210" required autoComplete="tel" />
                 </div>
               </div>
-              <button className="btn btn-red" type="submit">💬 Send on WhatsApp</button>
+              <button className="btn btn-red" type="submit"><WhatsAppIcon size={16} /> Send on WhatsApp</button>
               <div className="lock">🔒 Your details stay private.</div>
               <div className="fine">
                 By submitting you agree to be contacted about this enquiry. We usually reply within one business day.
@@ -472,7 +473,7 @@ export default function Home({ blogs, search, setSearch }) {
             <div className="cta-actions">
               <Link className="btn btn-red" to="/#quote">Get a free quote →</Link>
               <a className="btn btn-outline" href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" style={{ background: "transparent", color: "#fff", borderColor: "rgba(255,255,255,.35)" }}>
-                💬 WhatsApp
+                <WhatsAppIcon size={16} /> WhatsApp
               </a>
             </div>
           </div>
