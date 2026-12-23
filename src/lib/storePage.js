@@ -5,6 +5,68 @@ import { SEED_BLOGS } from "./seed.js";
 
 export const PRODUCTS = [
   {
+    id: "damdar-fitness",
+    name: "दमदार फिटनेस",
+    nameEn: "47-Page Hindi Fitness, Protein & Home Workout Guide",
+    badge: "New · Launch price",
+    category: "Digital ebook",
+    price: 99,
+    compareAtPrice: null,
+    currency: "INR",
+    checkoutUrl: "https://payhip.com/b/5uZBm",
+    landingUrl: "/store/damdar-fitness",
+    buyCta: "Buy now",
+    cta: "Buy now",
+    tagline:
+      "प्राकृतिक प्रोटीन गाइड, डाइट प्लान और घर पर वर्कआउट की 47 पेज की संपूर्ण हिंदी पुस्तक।",
+    description:
+      "दमदार फिटनेस एक व्यावहारिक हिंदी फिटनेस गाइड है — 47 पेज और आसान भाषा में। " +
+      "इसमें प्राकृतिक प्रोटीन के स्रोत, प्रोटीन चार्ट, 7 दिन का शाकाहारी और हाई-प्रोटीन " +
+      "डाइट प्लान, घर पर बिना उपकरण वर्कआउट, 4 सप्ताह की कसरत योजना, नींद-पानी-सप्लीमेंट " +
+      "की सही जानकारी, आम मिथकों का सच और 30 दिन का ट्रैकर शामिल है।",
+    image: "/store/damdar-fitness/damdar-fitness-cover.webp",
+    banner: "/store/damdar-fitness/damdar-fitness-banner.webp",
+    alt: "दमदार फिटनेस — प्राकृतिक प्रोटीन गाइड, डाइट प्लान और घर पर वर्कआउट की हिंदी पुस्तक",
+    previews: [
+      {
+        src: "/previews/damdar-fitness/page-1.webp",
+        label: "Cover",
+        alt: "दमदार फिटनेस — 47 पेज की हिंदी फिटनेस पुस्तक का कवर",
+      },
+      {
+        src: "/previews/damdar-fitness/page-2.webp",
+        label: "Protein chart",
+        alt: "दमदार फिटनेस — प्रोटीन चार्ट और स्मार्ट जोड़ियाँ sample page",
+      },
+      {
+        src: "/previews/damdar-fitness/page-3.webp",
+        label: "7-day diet plan",
+        alt: "दमदार फिटनेस — 7 दिन का शाकाहारी डाइट प्लान sample page",
+      },
+      {
+        src: "/previews/damdar-fitness/page-4.webp",
+        label: "4-week workout",
+        alt: "दमदार फिटनेस — 4 सप्ताह की घर पर कसरत योजना sample page",
+      },
+    ],
+    includes: [
+      "47 पेज की PDF ई-बुक",
+      "प्राकृतिक प्रोटीन गाइड — शाकाहारी और नॉन-वेज",
+      "प्रोटीन चार्ट + स्मार्ट जोड़ियाँ",
+      "7 दिन का शाकाहारी और मसल डाइट प्लान",
+      "घर पर 4 सप्ताह की कसरत योजना",
+      "नींद, पानी, सप्लीमेंट और मिथकों का सच",
+      "बोनस: 30 दिन का ट्रैकर + नोट्स",
+    ],
+    specs: [
+      { label: "Format", value: "Digital ebook (PDF, 47 pages)" },
+      { label: "Language", value: "Hindi" },
+      { label: "Level", value: "Beginner / home workout" },
+      { label: "Delivery", value: "Instant download via Payhip" },
+      { label: "Price", value: "₹99 (one-time)" },
+    ],
+  },
+  {
     id: "ai-se-kamai-50-tarike",
     name: "AI से कमाई के 50 व्यावहारिक तरीके",
     nameEn: "50 Practical Ways to Earn with AI",
@@ -453,7 +515,8 @@ export const EN_PLANNER = {
 // Unified catalogue for the store page — planners + ebooks + templates.
 // `checkoutUrl` normalises planners (orderUrl) with ebooks/templates (checkoutUrl).
 export const ALL_PRODUCTS = [
-  // Newest upload first — health ebook stays on top, then the festive kit.
+  // Newest upload first — Damdar Fitness on top, then health ebook, then the festive kit.
+  ...PRODUCTS.filter((p) => p.id === "damdar-fitness"),
   ...PRODUCTS.filter((p) => p.id === "swasth-jeevan-ke-sutra"),
   ...PRODUCTS.filter((p) => p.id === "festive-business-growth-kit-2026-27"),
   {
@@ -474,8 +537,11 @@ export const ALL_PRODUCTS = [
   },
   ...PRODUCTS.filter(
     (p) =>
-      p.id !== "swasth-jeevan-ke-sutra" &&
-      p.id !== "festive-business-growth-kit-2026-27"
+      ![
+        "damdar-fitness",
+        "swasth-jeevan-ke-sutra",
+        "festive-business-growth-kit-2026-27",
+      ].includes(p.id)
   ),
 ];
 
@@ -487,12 +553,13 @@ export const STORE = {
   eyebrow: "HoshiyarTech Store · Shop Now",
   title: "Practical digital products for creators, shops and social media.",
   subtitle:
-    "Learn how to earn with AI in our ₹99 Hindi ebook, take control of your money with the " +
-    "Personal Finance guide, build healthier family habits with the 58-page Hindi health guide " +
-    "(₹99 launch), design faster with 30 editable Canva templates for ₹30, launch your Christmas " +
-    "+ New Year campaign with the Festive Business Growth Kit (₹299 launch), or plan your month " +
-    "with our Hindi and English digital planners — ₹99 each. All are instant downloads with " +
-    "secure Payhip checkout.",
+    "Build strength with दमदार फिटनेस — a 47-page Hindi fitness, natural protein and home-workout " +
+    "guide for ₹99. Learn how to earn with AI in our ₹99 Hindi ebook, build healthier family habits " +
+    "with the 58-page Hindi health guide (₹99 launch), take control of your money with the Personal " +
+    "Finance guide, design faster with 30 editable Canva templates for ₹30, launch your Christmas + " +
+    "New Year campaign with the Festive Business Growth Kit (₹299 launch), or plan your month with " +
+    "our Hindi and English digital planners — ₹99 each. All are instant downloads with secure " +
+    "Payhip checkout.",
   primaryCta: "Get product updates",
   secondaryCta: "See what's inside",
   note: "No spam. Only new products and store updates.",
@@ -538,7 +605,11 @@ export const STORE = {
   faq: [
     {
       q: "What can I buy right now?",
-      a: "Seven digital products: स्वस्थ जीवन के सूत्र (₹99 launch, regular ₹199) — a 58-page Hindi health and family wellness ebook covering food, exercise, sleep, hygiene, prevention and first aid; मेरा हिंदी प्लानर (₹99) and My Planner (English, ₹99) — 8-page PDF planners with clickable tabs; AI से कमाई के 50 व्यावहारिक तरीके (₹99) — a Hindi ebook with 50 AI tools, 50 ready prompts, 3 case studies and a 30-day action plan; Personal Finance, Made Simple (₹99) — a beginner-friendly English guide to budgeting, saving, debt, credit and investing; the Social Media Canva Template Bundle (₹30) with 30 editable PPTX templates for Instagram, stories and YouTube thumbnails; and the Festive Business Growth Kit 2026–27 (₹299 launch, regular ₹499) with 55 editable Christmas and New Year designs, 40 bilingual captions and 10 reel scripts.",
+      a: "Eight digital products: दमदार फिटनेस (₹99) — a 47-page Hindi fitness, natural protein, diet-plan and home-workout ebook with a protein chart, 7-day meal plans, 4-week workout plan and 30-day tracker; स्वस्थ जीवन के सूत्र (₹99 launch, regular ₹199) — a 58-page Hindi health and family wellness ebook covering food, exercise, sleep, hygiene, prevention and first aid; मेरा हिंदी प्लानर (₹99) and My Planner (English, ₹99) — 8-page PDF planners with clickable tabs; AI से कमाई के 50 व्यावहारिक तरीके (₹99) — a Hindi ebook with 50 AI tools, 50 ready prompts, 3 case studies and a 30-day action plan; Personal Finance, Made Simple (₹99) — a beginner-friendly English guide to budgeting, saving, debt, credit and investing; the Social Media Canva Template Bundle (₹30) with 30 editable PPTX templates for Instagram, stories and YouTube thumbnails; and the Festive Business Growth Kit 2026–27 (₹299 launch, regular ₹499) with 55 editable Christmas and New Year designs, 40 bilingual captions and 10 reel scripts.",
+    },
+    {
+      q: "What is included in Damdar Fitness?",
+      a: "47 pages in Hindi: natural protein sources for vegetarians and non-vegetarians, a protein chart with smart food pairings, six desi protein shakes and quick high-protein recipes, 7-day vegetarian and high-protein muscle diet plans, a 4-week home workout plan with 12 main exercises, cardio and yoga basics, sleep, water, supplements and myth-busting, special situations, and a 30-day tracker with notes pages.",
     },
     {
       q: "What is included in the health ebook?",
@@ -562,7 +633,7 @@ export const STORE = {
     },
     {
       q: "How will I receive my purchase?",
-      a: "All products are delivered instantly by Payhip. स्वस्थ जीवन के सूत्र, Personal Finance Made Simple and both planners download as PDFs; the AI ebook, Canva bundle and Festive Business Growth Kit arrive as ZIP downloads. Nothing is shipped and there is nothing to wait for.",
+      a: "All products are delivered instantly by Payhip. दमदार फिटनेस, स्वस्थ जीवन के सूत्र, Personal Finance Made Simple and both planners download as PDFs; the AI ebook, Canva bundle and Festive Business Growth Kit arrive as ZIP downloads. Nothing is shipped and there is nothing to wait for.",
     },
     {
       q: "Which payment methods are supported?",
@@ -578,7 +649,7 @@ export const STORE = {
     },
     {
       q: "Are the products in English or Hindi?",
-      a: "स्वस्थ जीवन के सूत्र and the AI ebook are in Hindi. Personal Finance, Made Simple is in English. The Canva template and Festive Kit design text is in English and fully editable; the Festive Kit also includes 40 ready-to-use English and Hindi captions. Replace any sample copy with Hindi or another language in PowerPoint or Canva.",
+      a: "दमदार फिटनेस, स्वस्थ जीवन के सूत्र, both planners and the AI ebook are in Hindi. Personal Finance, Made Simple is in English. The Canva template and Festive Kit design text is in English and fully editable; the Festive Kit also includes 40 ready-to-use English and Hindi captions. Replace any sample copy with Hindi or another language in PowerPoint or Canva.",
     },
     {
       q: "Do I get free updates?",

@@ -20,6 +20,12 @@ const urls = [
   { loc: `${BASE}/`, lastmod: latest, changefreq: "daily", priority: "1.0" },
   { loc: `${BASE}/store`, lastmod: today, changefreq: "weekly", priority: "0.9" },
   {
+    loc: `${BASE}/store/damdar-fitness`,
+    lastmod: today,
+    changefreq: "weekly",
+    priority: "0.9",
+  },
+  {
     loc: `${BASE}/store/swasth-jeevan-ke-sutra`,
     lastmod: today,
     changefreq: "weekly",

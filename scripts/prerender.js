@@ -109,7 +109,7 @@ const FOOTER_HTML =
   `<div class="footer-social">${SOCIAL_HTML}</div>` +
   `</div>` +
   `<div class="footer-col"><h4>Explore</h4>` +
-  `<a href="/#articles">Articles</a><a href="/store">Digital Store</a><a href="/company">About us</a><a href="/locator">Service areas</a><a href="/contact">Contact</a>` +
+  `<a href="/#articles">Articles</a><a href="https://hoshiyartech-public-school.web.app/" target="_blank" rel="noopener noreferrer">School website demo ↗</a><a href="/store">Digital Store</a><a href="/company">About us</a><a href="/locator">Service areas</a><a href="/contact">Contact</a>` +
   `</div>` +
   `<div class="footer-col"><h4>Services</h4>` +
   `<a href="/#services">Website development</a><a href="/#services">Digital store setup</a><a href="/#services">SEO &amp; content</a><a href="/#services">AI &amp; automation</a><a href="/#quote">Free quote</a>` +
@@ -518,7 +518,7 @@ const storeBody =
 const storeGraph = [
   {
     "@type": "WebPage",
-    name: "HoshiyarTech Store — 7 Digital Products",
+    name: "HoshiyarTech Store — 8 Digital Products",
     description: STORE.subtitle,
     url: `${BASE}/store`,
     isPartOf: { "@type": "WebSite", name: "HoshiyarTech", url: `${BASE}/` },
@@ -544,19 +544,20 @@ writeFileSync(
   join(DIST, "store.html"),
   buildPage({
     title:
-      "HoshiyarTech Store — 7 Digital Products (₹30–₹299) | Health Ebook, AI, Finance, Canva, Festive Kit & Planners",
+      "HoshiyarTech Store — 8 Digital Products (₹30–₹299) | Fitness, Health, AI, Finance, Canva, Festive Kit & Planners",
     desc:
-      "7 instant-download digital products: स्वस्थ जीवन के सूत्र 58-page Hindi health ebook (₹99 launch), " +
+      "8 instant-download digital products: दमदार फिटनेस 47-page Hindi fitness, protein and home-workout " +
+      "ebook (₹99), स्वस्थ जीवन के सूत्र 58-page Hindi health ebook (₹99 launch), " +
       "AI से कमाई के 50 व्यावहारिक तरीके (₹99), Personal Finance Made Simple (₹99), 30 Canva " +
       "templates (₹30), the Festive Business Growth Kit (₹299 launch / ₹499 regular), and " +
       "Hindi/English digital planners (₹99 each). Secure Payhip checkout.",
     keywords:
-      "HoshiyarTech store, Hindi health ebook, family wellness ebook, Hindi digital planner, " +
-      "English digital planner, AI ebook Hindi, Personal Finance ebook, Canva templates, festive " +
-      "marketing kit, Christmas social media templates, New Year templates, social media templates, " +
-      "digital products India",
+      "HoshiyarTech store, Hindi fitness ebook, Damdar Fitness, Hindi protein guide, home workout ebook, " +
+      "Hindi health ebook, family wellness ebook, Hindi digital planner, English digital planner, " +
+      "AI ebook Hindi, Personal Finance ebook, Canva templates, festive marketing kit, Christmas social " +
+      "media templates, New Year templates, social media templates, digital products India",
     url: `${BASE}/store`,
-    img: `${BASE}/store/health/health-ebook-banner.webp`,
+    img: `${BASE}/store/damdar-fitness/damdar-fitness-banner.webp`,
     body: storeBody,
     graph: storeGraph,
     ogType: "website",
@@ -905,11 +906,24 @@ const homeBody =
   `<section class="page-section" id="work"><div class="container">` +
   `<div class="section-head"><div class="eyebrow">Selected work</div><h2>कुछ चीज़ें जो हमने बनाई हैं.</h2>` +
   `<p>Live websites, in-depth guides and digital products — small projects, done properly.</p></div>` +
+  `<a class="school-demo" href="https://hoshiyartech-public-school.web.app/" target="_blank" rel="noopener noreferrer">` +
+  `<div class="school-demo-media"><span class="school-demo-badge">● Live demo</span>` +
+  `<img src="/our-work-school-demo.webp" alt="HoshiyarTech Public School website demo — homepage preview" width="640" height="400" loading="lazy" decoding="async" /></div>` +
+  `<div class="school-demo-body"><span class="school-demo-kicker">School website demo · New</span>` +
+  `<h3>HoshiyarTech Public School</h3>` +
+  `<p>Ek complete school website demo — Nursery se Class XII tak admissions, faculty, gallery, campus aur enquiry form. Mobile par bhi fast aur clean.</p>` +
+  `<ul class="school-demo-points"><li>8 pages — Home, About, Academics, Admissions, Campus, Faculty, Gallery, Contact</li>` +
+  `<li>Admission enquiry &amp; contact forms (client-side demo)</li>` +
+  `<li>Principal message, faculty cards, notices aur photo gallery</li>` +
+  `<li>Mobile-first design — school bus, labs, sports aur events sections</li></ul>` +
+  `<span class="btn btn-red">Open live school demo →</span>` +
+  `<span class="school-demo-note">Apne school ke liye aisa website banwayein — live demo free hai, koi login nahi.</span>` +
+  `</div></a>` +
   `<div class="work-grid">${homeWorkCards}</div>` +
   `</div></section>` +
 
   `<div class="trust-line"><div class="container"><span class="label">Trusted by readers &amp; local businesses</span>` +
-  `<div class="trust-names"><span>HoshiyarEdu</span><span>HoshiyarStock</span><span>Maa Banjari Dham</span><span>Shivchandrika</span><span>VD Public School</span><span>ABC Public School</span></div></div></div>` +
+  `<div class="trust-names"><span>HoshiyarEdu</span><span>HoshiyarStock</span><span>Maa Banjari Dham</span></div></div></div>` +
 
   `<section class="page-section"><div class="container"><div class="section-head center"><div class="eyebrow">By the numbers</div>` +
   `<h2>Built for readers, creators and small businesses</h2></div>` +
